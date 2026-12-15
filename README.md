@@ -6,7 +6,7 @@ Karaoke station app. Students sign up on school devices, the big screen plays th
 ## One-time setup (about 5 minutes)
 1. Make a new Google Sheet on the same personal Gmail that holds Shoutout Wall. Name it "Raven Karaoke Data".
 2. Extensions > Apps Script. Replace everything in Code.gs with `apps-script/Code.gs`. Save.
-3. Choose `setup` in the function menu and press Run. Approve the permissions. Back in the Sheet, copy the host key from the pop-up.
+3. Choose `setup` in the function menu and press Run. Approve the permissions. Reload the Sheet, then use Raven Karaoke > Show host key.
 4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy and copy the URL ending in /exec.
 5. Put that URL in `config.js` and push.
 6. Open host.html, paste the host key under Settings, press Save.

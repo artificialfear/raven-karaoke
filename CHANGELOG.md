@@ -1,4 +1,6 @@
 # Changelog
+## 1.2.0 (Dec 15, 2026)
+- Student sign-up is connected.
 ## 1.1.1 (Dec 15, 2026)
 - Test every song gives a stalled video a second try before hiding the song.
 - Removed one backup video that YouTube blocks.

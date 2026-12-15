@@ -64,7 +64,7 @@ try:
     for g,nm in((h,'host'),(a,'student')): ck(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),nm+' page does not scroll sideways')
     h.click('#theme'); h.screenshot(path=SH+'/host-dark.png')
     # no backend at all
-    z=ctx().new_page(); z.goto(B+'host.html'); ck("isn't connected" in z.inner_text('#net'),'host works without the sheet'); z.fill('#aName','Solo'); z.fill('#aSong','roar'); z.click('#add .btn'); ck('Solo' in z.inner_text('#now'),'and can still add singers')
+    z=ctx().new_page(); z.route('**/config.js*',lambda r:r.fulfill(body="window.KARAOKE_CONFIG={api:''}",content_type='text/javascript')); z.goto(B+'host.html'); ck("isn't connected" in z.inner_text('#net'),'host works without the sheet'); z.fill('#aName','Solo'); z.fill('#aSong','roar'); z.click('#add .btn'); ck('Solo' in z.inner_text('#now'),'and can still add singers')
     ck(not errs,'no page errors '+str(errs[:3]))
 finally: srv.kill(); srv2.kill()
 print('FAILED: '+'; '.join(bad) if bad else 'ALL PASSED'); raise SystemExit(bool(bad))

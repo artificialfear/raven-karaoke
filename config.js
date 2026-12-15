@@ -1,3 +1,2 @@
 // Apps Script web app URL (Deploy > Manage deployments > Web app URL, ends in /exec).
-// Until it is filled in, the host page still works on its own: you add singers yourself.
-window.KARAOKE_CONFIG = { api: 'PASTE_WEB_APP_URL_HERE' };
+window.KARAOKE_CONFIG = { api: 'https://script.google.com/macros/s/AKfycbzHvoVzhBi4KhyV8mkbP86kjijCn5rb-ukfJ1VBfzYysnnwvnkH6aYigCk5FVn0Nsv4xQ/exec' };

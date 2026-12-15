@@ -13,6 +13,10 @@ Read README.md for setup and use.
 - First-time singers go ahead of repeat singers. Each song once per group (setting).
 - "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
 
+## Live setup (Dec 15, 2026)
+- Sheet "Raven Karaoke Data" and its bound script "Raven Karaoke Backend" are on Mat's personal Gmail. Deployment "Raven Karaoke v1": Execute as Me, Anyone. URL is in config.js.
+- The script only has access to that one Sheet (@OnlyCurrentDoc). Host key: Sheet menu Raven Karaoke > Show host key. Never put it in the repo.
+
 ## How it works
 - host.js owns the line (localStorage `rk_host`, options in `rk_opts`). stage.js only shows and plays; they talk over BroadcastChannel, so both must be windows of the same Chrome profile on the same computer.
 - Host posts its state every ~4 s (`hostSync`) and gets new rows back. Students poll `state` every 7-15 s. Names are never sent to students.
@@ -23,9 +27,8 @@ Read README.md for setup and use.
 - Code.gs changes: edit the existing deployment to a new version, never a new deployment.
 
 ## Tested on the live site (Dec 15, 2026)
-- All 152 songs and their backups play in the real player in Mat's Chrome, and a full act ran on the big screen (muted). Stalls happen when many videos load in a row; they are not dead videos.
+- All 152 songs and their backups play in the real player in Chrome on Mat's home MacBook, and a full act ran on the big screen (muted). Stalls happen when many videos load in a row; they are not dead videos.
 
 ## Not tested yet
-- The Google Sheet connection: config.js still needs the web app URL.
 - The school network, student devices, the viewboard's sound.
 - Mat hasn't reviewed the songbook.
