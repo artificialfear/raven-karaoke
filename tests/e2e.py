@@ -28,6 +28,12 @@ try:
     with hc.expect_page() as pi: h.click('#openStage')
     s=pi.value; s.set_viewport_size({'width':1600,'height':900}); s.click('#go'); s.wait_for_selector('#lobby.on'); code=h.inner_text('#code')
     ck(s.inner_text('#lCode')==code,'big screen shows the code'); s.wait_for_timeout(300); s.screenshot(path=SH+'/stage-empty.png')
+    # an older host tab must step aside (it used to hide the join code on the big screen)
+    h2=hc.new_page(); h2.goto(B+'host.html'+Q); ck(wait(lambda:h.is_visible('#asleep')) and not h2.is_visible('#asleep'),'newest host tab takes over, older one steps aside')
+    h2.evaluate("RKHOST.O.key='';"); h2.click('#openLine'); h2.click('#openLine'); ck(wait(lambda:not s.is_visible('#lJoin')),'no key means no code on the big screen')
+    h.click('#asleep .btn'); ck(wait(lambda:h2.is_visible('#asleep')),'the old tab can take back over')
+    h.fill('#key',key); h.click('#keySave'); ck(wait(lambda:s.is_visible('#lJoin') and s.inner_text('#lCode')==code),'code is on the big screen after the key is saved')
+    s.evaluate("new BroadcastChannel('raven-karaoke').postMessage({t:'hello'})"); s.wait_for_timeout(1500); ck(s.is_visible('#lJoin'),'and it stays there'); h2.close()
     def student(name,song,vp=(820,1180),transport=''):
         c=ctx(viewport={'width':vp[0],'height':vp[1]},has_touch=True); g=c.new_page(); g.goto(B+'?c='+code+'&api='+API+transport); g.wait_for_selector('.song')
         g.fill('#find',song); g.locator('.song:not([disabled])').first.click(); g.fill('#name',name); return g

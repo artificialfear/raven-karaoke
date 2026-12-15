@@ -22,6 +22,7 @@ Read README.md for setup and use.
 - The script only has access to that one Sheet (@OnlyCurrentDoc). Host key: Sheet menu Raven Karaoke > Show host key. Never put it in the repo.
 
 ## How it works
+- One host page at a time per browser: a new one broadcasts `host` and older ones go to sleep. Two computers with the host key can still fight over the line; run it from one.
 - host.js owns the line (localStorage `rk_host`, options in `rk_opts`). stage.js only shows and plays; they talk over BroadcastChannel, so both must be windows of the same Chrome profile on the same computer.
 - Host posts its state every ~4 s (`hostSync`) and gets new rows back. Students poll `state` every 7-15 s. Names are never sent to students.
 - Transport falls back to JSONP + hidden form post when fetch to Google is blocked (from Shoutout Wall).

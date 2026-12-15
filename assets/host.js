@@ -13,19 +13,31 @@
   function newCode() { const c = 'BCDFGHJKMNPQRTVWXY'; let o = ''; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)]; return o; }
   let S = RK.store('rk_host') || fresh();
   let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk_opts') || {});
-  if (S.phase === 'intro' || S.phase === 'sing') S.phase = 'ready'; // page was refreshed mid-song
+  if (S.phase !== 'lobby') S.phase = S.now ? 'ready' : 'lobby'; // page was refreshed mid-song
   let status = { time: 0, dur: 0, cap: O.cap, playing: false }, stageSeen = 0, err = '', lastErr = '';
 
   /* ---------- big screen link (same computer, no network needed) ---------- */
   const ch = new BroadcastChannel('raven-karaoke');
   let stageWin = null;
+  // Only one host page may run the line. The newest one takes over and any older tab steps aside,
+  // otherwise two pages send the big screen different answers and overwrite each other's line.
+  const ME = Math.random().toString(36).slice(2);
+  let asleep = false;
+  function sleep() {
+    if (asleep) return;
+    asleep = true; testing = false;
+    document.body.append(el('div', { class: 'asleep', id: 'asleep' }, [el('div', {}, [el('h2', { text: 'The host page is open in another tab' }), el('p', { text: 'That tab is running the line now. You can close this one.' }), el('button', { class: 'btn main', text: 'Use this tab instead', onclick: () => location.reload() })])]));
+  }
   const brief = (a) => a && { id: a.id, name: a.name, title: a.title, artist: a.artist, v: a.v };
   function toStage(extra) {
+    if (asleep) return;
     ch.postMessage(Object.assign({ t: 'view', phase: S.phase, now: brief(S.now), q: S.q.slice(0, 5).map(brief), more: Math.max(0, S.q.length - 5), code: S.code,
       open: S.open && online(), join: RK.joinUrl(S.code), url: RK.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), cap: O.cap, claps: O.claps, clicks: O.clicks }, extra || {}));
   }
   ch.onmessage = (e) => {
     const m = e.data;
+    if (m.t === 'host') { if (m.id !== ME) sleep(); return; }
+    if (asleep) return;
     if (m.t === 'hello') { stageSeen = Date.now(); if (m.first && (S.phase === 'sing' || S.phase === 'intro')) S.phase = 'ready'; save(); }
     else if (m.t === 'beat') { const was = live(); stageSeen = Date.now(); if (!was) draw(); }
     else if (m.t === 'status') { status = m; if (S.phase === 'intro' && m.started) { S.phase = 'sing'; err = ''; save(false); } meter(); }
@@ -67,6 +79,7 @@
   function drop(list, a, why) { const i = list.indexOf(a); if (i >= 0) list.splice(i, 1); if (why) S.no[a.id] = why; }
 
   function act(c, a) {
+    if (asleep) return;
     if (c === 'start') {
       if (!live()) { note('Open the big screen first, then click once on it.'); return; }
       note('');
@@ -75,7 +88,7 @@
       if (!S.now) return;
       S.phase = 'intro'; err = ''; status = { time: 0, dur: 0, cap: O.cap }; save(); toStage({ go: true });
     } else if (c === 'end') finish();
-    else if (c === 'stop') { S.phase = 'ready'; save(); toStage({ kill: true }); }
+    else if (c === 'stop') { S.phase = S.now ? 'ready' : 'lobby'; save(); toStage({ kill: true }); }
     else if (c === 'again') { S.phase = 'intro'; err = ''; save(); toStage({ go: true }); }
     else if (c === 'swap') { S.now.v.push(S.now.v.shift()); S.phase = 'intro'; err = ''; save(); toStage({ go: true, quick: true }); }
     else if (c === 'skip') { const x = S.now; S.now = null; S.phase = 'lobby'; S.q.splice(Math.min(2, S.q.length), 0, x); err = ''; save(); }
@@ -89,7 +102,7 @@
     S.q.forEach((x) => { x.again = sang(x.name); });
     save(); toStage({ clap: S.last });
   }
-  function save(send) { RK.store('rk_host', S); RK.store('rk_opts', O); draw(); toStage(); if (send !== false) syncSoon(); }
+  function save(send) { if (asleep) return; RK.store('rk_host', S); RK.store('rk_opts', O); draw(); toStage(); if (send !== false) syncSoon(); }
 
   /* ---------- connection to the sheet ---------- */
   const online = () => RK.apiReady() && !!O.key && !S.noAuth;
@@ -98,12 +111,14 @@
   function syncSoon() { again = true; clearTimeout(timer); timer = setTimeout(sync, 300); }
   function sync() {
     clearTimeout(timer);
+    if (asleep) return;
     if (!RK.apiReady() || !O.key) { net(); return; }
     if (busy) return;
     busy = true; again = false;
     const code = S.code;
     RK.post({ action: 'hostSync', key: O.key, since: S.since, state: { code, open: S.open, order: S.q.map((a) => a.id), now: S.now ? S.now.id : '', done: S.hist.map((a) => a.id),
       no: S.no, taken: taken(), hide: O.hide, mins: Math.round(S.q.length * perAct() / 60) } }).then((r) => {
+      if (asleep) return;
       if (!r.ok) { S.noAuth = r.auth === false; lastErr = r.error; net(); return; }
       S.noAuth = false; lastErr = '';
       if (code !== S.code) return;
@@ -286,5 +301,6 @@
   RK.buttonSounds(() => !O.clicks || S.phase === 'sing' || S.phase === 'intro');
 
   window.RKHOST = { get S() { return S; }, get O() { return O; } }; // for tests
+  ch.postMessage({ t: 'host', id: ME });
   draw(); drawWait(); book(); toStage(); sync();
 })();
