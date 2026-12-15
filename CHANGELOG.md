@@ -1,4 +1,6 @@
 # Changelog
+## 1.3.2 (Dec 15, 2026)
+- The big screen ignores leftover tabs from older versions, which were hiding the join code after button presses like Stop now.
 ## 1.3.1 (Dec 15, 2026)
 - Fixed the join code missing from the big screen when the host page was open in two tabs. The newest host tab now takes over and older ones step aside.
 ## 1.3.0 (Dec 15, 2026)

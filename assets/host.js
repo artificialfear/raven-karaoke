@@ -11,8 +11,8 @@
 
   const fresh = () => ({ code: newCode(), open: true, since: 1, q: [], wait: [], now: null, hist: [], no: {}, phase: 'lobby' });
   function newCode() { const c = 'BCDFGHJKMNPQRTVWXY'; let o = ''; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)]; return o; }
-  let S = RK.store('rk_host') || fresh();
-  let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk_opts') || {});
+  let S = RK.store('rk2_host') || RK.store('rk_host') || fresh();
+  let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk2_opts') || RK.store('rk_opts') || {});
   O.key = RK.store('rk_key') || O.key || ''; // kept on its own so saving other settings can never erase it
   if (S.phase !== 'lobby') S.phase = S.now ? 'ready' : 'lobby'; // page was refreshed mid-song
   let status = { time: 0, dur: 0, cap: O.cap, playing: false }, stageSeen = 0, err = '', lastErr = '';
@@ -32,7 +32,7 @@
   const brief = (a) => a && { id: a.id, name: a.name, title: a.title, artist: a.artist, v: a.v };
   function toStage(extra) {
     if (asleep) return;
-    ch.postMessage(Object.assign({ t: 'view', phase: S.phase, now: brief(S.now), q: S.q.slice(0, 5).map(brief), more: Math.max(0, S.q.length - 5), code: S.code,
+    ch.postMessage(Object.assign({ t: 'view', host: ME, phase: S.phase, now: brief(S.now), q: S.q.slice(0, 5).map(brief), more: Math.max(0, S.q.length - 5), code: S.code,
       open: S.open && online(), join: RK.joinUrl(S.code), url: RK.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), cap: O.cap, claps: O.claps, clicks: O.clicks }, extra || {}));
   }
   ch.onmessage = (e) => {
@@ -103,7 +103,7 @@
     S.q.forEach((x) => { x.again = sang(x.name); });
     save(); toStage({ clap: S.last });
   }
-  function save(send) { if (asleep) return; RK.store('rk_host', S); RK.store('rk_opts', O); draw(); toStage(); if (send !== false) syncSoon(); }
+  function save(send) { if (asleep) return; RK.store('rk2_host', S); RK.store('rk2_opts', O); draw(); toStage(); if (send !== false) syncSoon(); }
 
   /* ---------- connection to the sheet ---------- */
   const online = () => RK.apiReady() && !!O.key && !S.noAuth;
@@ -125,7 +125,7 @@
       if (code !== S.code) return;
       const n = S.q.length + S.wait.length, no = Object.keys(S.no).length;
       r.rows.forEach(incoming); S.since = r.last;
-      if (S.q.length + S.wait.length !== n || Object.keys(S.no).length !== no) save(); else RK.store('rk_host', S);
+      if (S.q.length + S.wait.length !== n || Object.keys(S.no).length !== no) save(); else RK.store('rk2_host', S);
       net();
     }).catch(() => { lastErr = 'Can\'t reach the sign-up sheet. Retrying. You can still add singers yourself.'; net(); })
       .then(() => { busy = false; clearTimeout(timer); timer = setTimeout(sync, again ? 300 : 4000); });

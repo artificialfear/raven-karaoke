@@ -88,6 +88,7 @@
   ch.onmessage = (e) => {
     const m = e.data;
     if (m.t === 'view') {
+      if (!m.host) return; // a leftover tab from before version 1.3.1, which can't step aside by itself
       V = m; lobby();
       if (m.go) return gated ? send({ t: 'err', code: 0 }) : begin(m.quick);
       if (m.kill) { halt(); hush(); clearTimeout(clapT); say(''); screen('lobby'); return; }

@@ -34,7 +34,8 @@ try:
     h.click('#asleep .btn'); ck(wait(lambda:h2.is_visible('#asleep')),'the old tab can take back over')
     ck(wait(lambda:s.is_visible('#lJoin') and s.inner_text('#lCode')==code),'the remembered key brings the code back to the big screen')
     s.evaluate("new BroadcastChannel('raven-karaoke').postMessage({t:'hello'})"); s.wait_for_timeout(1500); ck(s.is_visible('#lJoin'),'and it stays there'); h2.close()
-    h.evaluate("localStorage.setItem('rk_opts','{}')"); h.reload(); ck(wait(lambda:'is on' in h.inner_text('#net')),'the saved key survives another tab erasing the settings')
+    h.evaluate("localStorage.setItem('rk2_opts','{}')"); h.reload(); ck(wait(lambda:'is on' in h.inner_text('#net')),'the saved key survives another tab erasing the settings')
+    s.evaluate("new BroadcastChannel('raven-karaoke').postMessage({t:'view',phase:'ready',now:null,q:[],more:0,code:'OLD1',open:false,join:'x',url:'x',cap:120})"); s.wait_for_timeout(500); ck(s.is_visible('#lJoin') and s.inner_text('#lCode')==code,'a leftover old-version tab is ignored')
     def student(name,song,vp=(820,1180),transport=''):
         c=ctx(viewport={'width':vp[0],'height':vp[1]},has_touch=True); g=c.new_page(); g.goto(B+'?c='+code+'&api='+API+transport); g.wait_for_selector('.song')
         g.fill('#find',song); g.locator('.song:not([disabled])').first.click(); g.fill('#name',name); return g
@@ -64,7 +65,7 @@ try:
     n=student('Newbie','jolene'); n.click('#send'); ck(wait(lambda:'Newbie' in h.inner_text('#line'))and h.inner_text('#line').index('Newbie')<h.inner_text('#line').index('Ava M'),'first-timer goes ahead of a repeat singer')
     # bad first video -> backup
     s.evaluate("window.__bad=['tCqNQdQDyU4']"); s.wait_for_selector('#lobby.on',timeout=9000); h.get_by_text('Start this act').click(); ck(wait(lambda:s.evaluate("__yt.v=='lbcmfOjBDjM'&&__yt.s==1"),14),'broken video switches to its backup')
-    h.get_by_text('Stop now').click(); s.wait_for_selector('#lobby.on'); ck(s.evaluate('__yt.s')!=1,'Stop now kills it at once'); h.get_by_text('Start again').click(); ck(wait(lambda:'Now singing' in h.inner_text('#now'),14),'can start the same act again')
+    h.get_by_text('Stop now').click(); s.wait_for_selector('#lobby.on'); ck(s.evaluate('__yt.s')!=1,'Stop now kills it at once'); ck(s.is_visible('#lJoin'),'join code is back after Stop now'); h.get_by_text('Start again').click(); ck(wait(lambda:'Now singing' in h.inner_text('#now'),14),'can start the same act again')
     h.reload(); ck(wait(lambda:'The Trio' in h.inner_text('#now') and 'Coach' in h.inner_text('#line')),'refreshing the host keeps the line')
     h.get_by_text('Back in line').click(); ck(h.evaluate("RKHOST.S.now===null"),'act can go back in line')
     h.click('#newSession'); h.click('#newSession'); ck(wait(lambda:h.inner_text('#code')!=code) and h.evaluate('RKHOST.S.q.length')==0,'new group clears the line'); ck(wait(lambda:n.is_visible('#vCode'),15),'old group is sent back to the code screen')
