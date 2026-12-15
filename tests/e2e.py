@@ -34,6 +34,7 @@ try:
     h.click('#asleep .btn'); ck(wait(lambda:h2.is_visible('#asleep')),'the old tab can take back over')
     h.fill('#key',key); h.click('#keySave'); ck(wait(lambda:s.is_visible('#lJoin') and s.inner_text('#lCode')==code),'code is on the big screen after the key is saved')
     s.evaluate("new BroadcastChannel('raven-karaoke').postMessage({t:'hello'})"); s.wait_for_timeout(1500); ck(s.is_visible('#lJoin'),'and it stays there'); h2.close()
+    h.evaluate("localStorage.setItem('rk_opts','{}')"); h.reload(); ck(wait(lambda:'is on' in h.inner_text('#net')),'the saved key survives another tab erasing the settings')
     def student(name,song,vp=(820,1180),transport=''):
         c=ctx(viewport={'width':vp[0],'height':vp[1]},has_touch=True); g=c.new_page(); g.goto(B+'?c='+code+'&api='+API+transport); g.wait_for_selector('.song')
         g.fill('#find',song); g.locator('.song:not([disabled])').first.click(); g.fill('#name',name); return g

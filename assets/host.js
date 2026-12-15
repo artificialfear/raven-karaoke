@@ -13,6 +13,7 @@
   function newCode() { const c = 'BCDFGHJKMNPQRTVWXY'; let o = ''; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)]; return o; }
   let S = RK.store('rk_host') || fresh();
   let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk_opts') || {});
+  O.key = RK.store('rk_key') || O.key || ''; // kept on its own so saving other settings can never erase it
   if (S.phase !== 'lobby') S.phase = S.now ? 'ready' : 'lobby'; // page was refreshed mid-song
   let status = { time: 0, dur: 0, cap: O.cap, playing: false }, stageSeen = 0, err = '', lastErr = '';
 
@@ -210,7 +211,7 @@
   };
   $('cap').value = String(O.cap); $('cap').onchange = () => { O.cap = Number($('cap').value); save(); };
   ['noRepeat', 'okAll', 'claps', 'clicks'].forEach((k) => { $(k).checked = O[k]; $(k).onchange = () => { O[k] = $(k).checked; save(); }; });
-  $('keySave').onclick = () => { O.key = $('key').value.trim(); S.noAuth = false; lastErr = ''; save(); };
+  $('keySave').onclick = () => { O.key = $('key').value.trim(); RK.store('rk_key', O.key); S.noAuth = false; lastErr = ''; save(); };
   SONGS.forEach((s) => $('songlist').append(el('option', { value: s.t + ' - ' + s.a })));
   $('add').onsubmit = (e) => {
     e.preventDefault();
