@@ -1,4 +1,6 @@
 # Changelog
+## 1.1.0 (Dec 15, 2026)
+- Added 23 Christmas songs and a Christmas & Winter button. The songbook now has 152 songs.
 ## 1.0.0 (Dec 15, 2026)
 First version, for the LYP Quarter 2 Reward karaoke station.
 - Students pick from a 129-song songbook on their school device, or ask for a song that isn't listed.

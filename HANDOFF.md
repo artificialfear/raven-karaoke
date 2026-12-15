@@ -6,10 +6,12 @@ Read README.md for setup and use.
 - Approved list plus write-ins that he approves. 2-minute limit per act.
 - Runs on his school MacBook (signed in to YouTube Premium) on the viewboard in J1, the band room.
 
+- Christmas songs are fine for this event (the non-Christmas rule is for his winter concert).
+
 ## Claude's defaults he can change
 - Songbook sign-ups join the line by themselves unless the name trips the word list; "I approve every sign-up" is a setting.
 - First-time singers go ahead of repeat singers. Each song once per group (setting).
-- No Christmas songs in the winter list. "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
+- "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
 
 ## How it works
 - host.js owns the line (localStorage `rk_host`, options in `rk_opts`). stage.js only shows and plays; they talk over BroadcastChannel, so both must be windows of the same Chrome profile on the same computer.

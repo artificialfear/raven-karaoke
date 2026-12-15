@@ -30,6 +30,7 @@ try:
     def student(name,song,vp=(820,1180),transport=''):
         c=ctx(viewport={'width':vp[0],'height':vp[1]},has_touch=True); g=c.new_page(); g.goto(B+'?c='+code+'&api='+API+transport); g.wait_for_selector('.song')
         g.fill('#find',song); g.locator('.song:not([disabled])').first.click(); g.fill('#name',name); return g
+    x=student('Elf','hippo'); x.fill('#find',''); x.get_by_text('Christmas & Winter').click(); ck(x.locator('.song').count()==25,'Christmas & Winter shows 25 songs'); x.screenshot(path=SH+'/student-christmas.png')
     a=student('Ava M','golden'); a.fill('#find',''); a.screenshot(path=SH+'/student-pick.png'); a.click('#send'); a.wait_for_selector('.ticket .big')
     ck(wait(lambda:'Ava M' in h.inner_text('#now')),'songbook request joins the line by itself')
     b=student('The Trio','shake it',(390,780),'&transport=jsonp'); b.screenshot(path=SH+'/student-phone.png'); b.click('#send'); ck(wait(lambda:'The Trio' in h.inner_text('#line'),20),'blocked-fetch device signs up through the backup route')

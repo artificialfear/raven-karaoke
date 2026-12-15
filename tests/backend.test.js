@@ -12,5 +12,5 @@ t('host key is required; wrong guesses never lock out the right key', (e) => { f
 t('typed text never becomes a formula', (e) => { e.sync(e.st()); e.req({ name: '=HYPERLINK(1)', title: '+1', writeIn: true, song: '' }); assert(!JSON.stringify(e.sheets.Requests.data).includes('#FORMULA')); });
 t('new group only sees its own requests', (e) => { e.sync(e.st()); e.req(); assert.equal(e.sync(e.st({ code: 'GHJK' })).rows.length, 0); });
 t('works after the sheet is cleared', (e) => { e.sync(e.st()); e.req(); e.ctx.clearRequests(); e.req({ name: 'Bo' }); assert.equal(e.sync(e.st(), 9).rows.length, 1); });
-t('largest state still fits in a script property', (e) => { const a = (k, x) => Array.from({ length: k }, (_, i) => x + i); e.sync(e.st({ order: a(60, 'Rabcdefg'), done: a(60, 'Rabcdefg'), taken: a(120, 'average-song-name'), hide: a(129, 'average-song-name') })); assert(e.props.STATE.length < 9000, String(e.props.STATE.length)); });
+t('largest state still fits in a script property', (e) => { const a = (k, x) => Array.from({ length: k }, (_, i) => x + i); e.sync(e.st({ order: a(60, 'Rabcdefg'), done: a(60, 'Rabcdefg'), taken: a(120, 'average-song-name'), hide: a(155, 'average-song-name') })); assert(e.props.STATE.length < 9000, String(e.props.STATE.length)); });
 console.log(n + ' backend tests passed');

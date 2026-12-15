@@ -118,5 +118,5 @@
 
   window.RK = { get: get, post: post, apiReady: apiReady, el: el, store: store, norm: norm, mmss: mmss, videoId: videoId,
     siteUrl: siteUrl, joinUrl: joinUrl, qrSvg: qrSvg, theme: theme, qs: qs,
-    VIBES: { kpop: 'K-Pop', pop: 'Pop', movie: 'Movies & Musicals', throw: 'Throwbacks', rock: 'Rock', rnb: 'R&B & Soul', slow: 'Big Voice', country: 'Country', latin: 'Latin', winter: 'Winter' } };
+    VIBES: { winter: 'Christmas & Winter', kpop: 'K-Pop', pop: 'Pop', movie: 'Movies & Musicals', throw: 'Throwbacks', rock: 'Rock', rnb: 'R&B & Soul', slow: 'Big Voice', country: 'Country', latin: 'Latin' } };
 })();
