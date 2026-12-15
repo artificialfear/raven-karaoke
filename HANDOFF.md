@@ -1,0 +1,25 @@
+# HANDOFF: Raven Karaoke
+Read README.md for setup and use.
+
+## Decisions Mat made (Dec 14, 2026)
+- Students request from their own devices. Personal phones are locked up all day under SCCPSS policy, so this means school iPads/Chromebooks.
+- Approved list plus write-ins that he approves. 2-minute limit per act.
+- Runs on his school MacBook (signed in to YouTube Premium) on the viewboard in J1, the band room.
+
+## Claude's defaults he can change
+- Songbook sign-ups join the line by themselves unless the name trips the word list; "I approve every sign-up" is a setting.
+- First-time singers go ahead of repeat singers. Each song once per group (setting).
+- No Christmas songs in the winter list. "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
+
+## How it works
+- host.js owns the line (localStorage `rk_host`, options in `rk_opts`). stage.js only shows and plays; they talk over BroadcastChannel, so both must be windows of the same Chrome profile on the same computer.
+- Host posts its state every ~4 s (`hostSync`) and gets new rows back. Students poll `state` every 7-15 s. Names are never sent to students.
+- Transport falls back to JSONP + hidden form post when fetch to Google is blocked (from Shoutout Wall).
+- The time limit follows the video's own clock, so ads and buffering don't use up time. Volume fades over the last 4 s.
+- Sing King and KaraFun mostly block embedding (checked Dec 14, 2026). Every ID in songs.js was checked as embeddable on YouTube, but that does not prove it plays on the school network. Use Test every song.
+- Channels named "CC Karaoke" put the lyrics in captions, so they're not used.
+- Code.gs changes: edit the existing deployment to a new version, never a new deployment.
+
+## Not tested yet
+- Real YouTube playback inside the app, the school network, student devices, the viewboard's sound.
+- Mat hasn't reviewed the songbook.

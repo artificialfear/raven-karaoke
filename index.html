@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Raven Karaoke: pick a song</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/app.css?v=7cecd88c">
+</head><body>
+<main class="student">
+  <header><h1>Raven Karaoke</h1><span class="sp"></span><button class="btn plain sm" id="theme"></button></header>
+  <section id="vCode" class="codebox hidden">
+    <h2>Enter the code</h2><p class="dim">It's on the big screen.</p>
+    <form id="codeForm"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code"><button class="btn main">Go</button></form>
+    <p class="err" id="codeErr" role="alert"></p>
+  </section>
+  <section id="vPick" class="hidden">
+    <input id="find" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists" autocomplete="off">
+    <div class="vibes" id="vibes"></div>
+    <ul class="songs" id="songs"></ul>
+    <div class="writein">
+      <h3>Not on the list?</h3><p class="dim" style="margin:0">Ask for it here. An adult checks it first, so it has to be school-appropriate.</p>
+      <input id="wTitle" maxlength="70" placeholder="Song title" aria-label="Song title" autocomplete="off"><input id="wArtist" maxlength="50" placeholder="Artist" aria-label="Artist" autocomplete="off">
+      <button class="btn" id="wGo" style="margin-top:10px">Ask for this song</button>
+    </div>
+  </section>
+  <section id="vTicket" class="ticket hidden" aria-live="polite"></section>
+</main>
+<form class="sheet hidden" id="sheet"><div>
+  <div class="pick" id="pick"></div>
+  <div class="row"><input id="name" maxlength="24" placeholder="First name, or names for a group" aria-label="Your name" autocomplete="off"><button class="btn main" id="send">Sign up</button></div>
+  <p class="err" id="sendErr" role="alert" style="margin:6px 0 0"></p>
+</div></form>
+<script src="config.js?v=5039fb86"></script><script src="assets/common.js?v=bbad6d2a"></script><script src="assets/songs.js?v=1bd00255"></script><script src="assets/student.js?v=fd01dded"></script>
+</body></html>

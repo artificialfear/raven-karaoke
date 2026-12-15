@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Raven Karaoke: big screen</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/app.css?v=7cecd88c">
+</head><body class="stage">
+<div class="scr" id="lobby"><div class="l"><div class="lead" id="lLead"></div><div class="who" id="lWho"></div><div class="what" id="lWhat"></div><ol id="lList"></ol></div>
+  <div class="r" id="lJoin"><div class="lead">Sign up to sing</div><div class="qr" id="lQr"></div><div class="code" id="lCode"></div><div class="url" id="lUrl"></div></div></div>
+<div class="scr" id="sing"><div id="vid"><div id="player"></div></div><div class="msg hidden" id="msg"></div>
+  <div class="foot"><i id="prog"></i><span class="a" id="fName"></span><span class="u" id="fNext"></span><span class="sp"></span><span class="t num" id="fTime"></span></div></div>
+<div class="scr" id="intro"><div class="lead">Now singing</div><div class="who"><span class="wipe" id="iWho"></span></div><div class="what" id="iWhat"></div></div>
+<div class="scr" id="clap"><div class="lead">Give it up for</div><div class="who"><span class="wipe" id="cWho"></span></div></div>
+<div class="scr on" id="gate"><h1 style="font-size:9vh">Raven Karaoke</h1><p class="dim" style="font-size:3vh;margin:2vh 0 0">Move this window to the big screen, then press the button.</p><button class="btn main" id="go">Go full screen</button></div>
+<div id="tools"><button class="btn main" data-c="start">Start next act</button><button class="btn" data-c="pause">Pause</button><button class="btn" data-c="end">End</button><button class="btn stop" data-c="stop">Stop now</button><button class="btn" id="fs">Full screen</button></div>
+<script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=bbad6d2a"></script><script src="assets/stage.js?v=15fe1849"></script>
+</body></html>

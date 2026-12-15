@@ -1,0 +1,7 @@
+# Changelog
+## 1.0.0 (Dec 15, 2026)
+First version, for the LYP Quarter 2 Reward karaoke station.
+- Students pick from a 129-song songbook on their school device, or ask for a song that isn't listed.
+- Big screen shows who's up next, plays the karaoke video, counts down the singer's time and runs the applause.
+- Host page runs the line: approve, reorder, skip, add time, stop.
+- Song test finds videos that won't play on this network, uses the backup and hides dead ones.

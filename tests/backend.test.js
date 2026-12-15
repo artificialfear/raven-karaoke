@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('assert'); const { makeEnv } = require('./gas-mock');
+let n = 0; const t = (name, f) => { const e = makeEnv(), key = e.ctx.setup(); e.sync = (st, since) => e.post({ action: 'hostSync', key, since: since || 1, state: st });
+  e.st = (o) => Object.assign({ code: 'BCDF', open: true, order: [], now: '', done: [], no: {}, taken: [], hide: [] }, o); e.req = (o) => e.post(Object.assign({ action: 'request', code: 'BCDF', name: 'Ava', song: 'golden', title: 'Golden', artist: 'X' }, o)); f(e, key); n++; console.log('ok ' + name); };
+t('request reaches host once', (e) => { e.sync(e.st()); const r = e.req({ cid: 'a1' }); assert(r.ok); assert.equal(e.req({ cid: 'a1' }).id, r.id); const h = e.sync(e.st()); assert.equal(h.rows.length, 1); assert.equal(e.sync(e.st(), h.last).rows.length, 0); });
+t('wrong code, closed, taken, duplicate name', (e) => { e.sync(e.st()); assert(e.req({ code: 'ZZZZ' }).badCode); assert(e.req().ok); assert(/already in line/.test(e.req({ name: 'AVA', song: 'roar' }).error)); e.sync(e.st({ taken: ['roar'] })); assert(/took that song/.test(e.req({ name: 'Bo', song: 'roar' }).error)); e.sync(e.st({ open: false })); assert(/closed/.test(e.req({ name: 'Cy' }).error)); });
+t('can sign up again after singing', (e) => { e.sync(e.st()); const r = e.req(); e.sync(e.st({ done: [r.id] })); assert(e.req({ song: 'roar' }).ok); });
+t('status for each stage', (e) => { e.sync(e.st()); const id = e.req().id, s = (o) => { e.sync(e.st(o)); return e.get({ action: 'state', code: 'bcdf', id }).mine; };
+  assert.equal(s({}).s, 'wait'); assert.equal(s({ order: ['x', id] }).pos, 2); assert.equal(s({ now: id }).s, 'now'); assert.equal(s({ done: [id] }).s, 'done'); assert.equal(s({ no: { [id]: 'taken' } }).why, 'taken'); });
+t('names never go to students', (e) => { e.sync(e.st()); e.req({ name: 'Secretname' }); assert(!JSON.stringify(e.get({ action: 'state', code: 'BCDF' })).includes('Secretname')); });
+t('host key is required; wrong guesses never lock out the right key', (e) => { for (let i = 0; i < 14; i++) assert.equal(e.post({ action: 'hostSync', key: 'x' }).auth, false); assert(e.sync(e.st()).ok); });
+t('typed text never becomes a formula', (e) => { e.sync(e.st()); e.req({ name: '=HYPERLINK(1)', title: '+1', writeIn: true, song: '' }); assert(!JSON.stringify(e.sheets.Requests.data).includes('#FORMULA')); });
+t('new group only sees its own requests', (e) => { e.sync(e.st()); e.req(); assert.equal(e.sync(e.st({ code: 'GHJK' })).rows.length, 0); });
+t('works after the sheet is cleared', (e) => { e.sync(e.st()); e.req(); e.ctx.clearRequests(); e.req({ name: 'Bo' }); assert.equal(e.sync(e.st(), 9).rows.length, 1); });
+t('largest state still fits in a script property', (e) => { const a = (k, x) => Array.from({ length: k }, (_, i) => x + i); e.sync(e.st({ order: a(60, 'Rabcdefg'), done: a(60, 'Rabcdefg'), taken: a(120, 'average-song-name'), hide: a(129, 'average-song-name') })); assert(e.props.STATE.length < 9000, String(e.props.STATE.length)); });
+console.log(n + ' backend tests passed');

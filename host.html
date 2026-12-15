@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Raven Karaoke: host</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/app.css?v=7cecd88c">
+</head><body>
+<div id="note" class="note hidden" role="alert"></div>
+<div class="hosttop"><h1>Raven Karaoke</h1><span class="dim">Host</span><span class="sp"></span><span id="net" class="dim"></span><button class="btn main" id="openStage">Open big screen</button><button class="btn plain sm" id="theme"></button></div>
+<div class="host">
+  <main>
+    <section class="box nowbox" id="now"></section>
+    <section class="box hidden" id="waitBox"><h2>Needs your OK</h2><div id="wait"></div></section>
+    <section class="box"><h2 id="lineH">In line</h2><div id="line"></div></section>
+    <section class="box"><h2>Add a singer yourself</h2>
+      <form class="add" id="add"><input id="aName" maxlength="24" placeholder="Name" aria-label="Name" autocomplete="off"><input id="aSong" list="songlist" placeholder="Song, or paste a YouTube link" aria-label="Song or YouTube link" autocomplete="off"><button class="btn main">Add</button></form>
+      <datalist id="songlist"></datalist><p class="err" id="addErr" role="alert" style="margin:8px 0 0"></p></section>
+  </main>
+  <aside>
+    <section class="box"><h2>Student sign-up</h2>
+      <div class="row" style="flex-wrap:nowrap"><div class="qr" id="qr"></div><div><div class="code" id="code"></div><button class="btn sm" id="openLine" style="margin-top:12px"></button></div></div>
+      <p class="dim" id="joinUrl" style="overflow-wrap:anywhere;margin-bottom:0"></p>
+      <button class="btn sm" id="newSession" style="margin-top:12px">Start a new group</button> <span class="dim" id="newHint">New code, empty line.</span></section>
+    <section class="box"><h2>Settings</h2>
+      <label class="f" for="cap">Time for each act</label><select id="cap"><option value="90">1:30</option><option value="120">2:00</option><option value="150">2:30</option><option value="180">3:00</option><option value="0">Full song</option></select>
+      <label class="tick"><input type="checkbox" id="noRepeat">Each song only once per group</label>
+      <label class="tick"><input type="checkbox" id="okAll">I approve every sign-up</label>
+      <label class="tick"><input type="checkbox" id="claps">Play applause after each act</label>
+      <div id="keyBox"><label class="f" for="key">Host key</label><div class="row" style="flex-wrap:nowrap"><input id="key" type="password" autocomplete="off"><button class="btn" id="keySave">Save</button></div><p class="dim" style="margin:6px 0 0">In the Sheet: Raven Karaoke menu, Show host key.</p></div></section>
+    <section class="box"><h2>Songbook</h2>
+      <p class="dim" style="margin-top:0">Run the test on the school network. It plays a second of each song with the sound off, switches to the backup video where needed, and hides songs that won't play.</p>
+      <div class="row"><button class="btn" id="test">Test every song</button><span id="testMsg" class="num"></span></div>
+      <div id="testbox" style="margin-top:10px" class="hidden"><div id="tp"></div></div>
+      <input id="bookFind" type="search" placeholder="Find a song" aria-label="Find a song" style="margin-top:12px"><div class="book" id="book"></div></section>
+  </aside>
+</div>
+<script src="config.js?v=5039fb86"></script><script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=bbad6d2a"></script><script src="assets/songs.js?v=1bd00255"></script><script src="assets/host.js?v=e37d2a6a"></script>
+</body></html>
