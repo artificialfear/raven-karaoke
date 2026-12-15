@@ -1,5 +1,6 @@
 /**
  * Raven Karaoke: Apps Script backend
+ * @OnlyCurrentDoc  (asks for access to this one spreadsheet, not every Sheet in the account)
  * --------------------------------------------------------------
  * Bound to a Google Sheet. Deploy as a web app:  Execute as: Me  |  Who has access: Anyone
  *
@@ -25,12 +26,11 @@ function onOpen() {
     .addToUi();
 }
 
-/** Creates the tab and the host key. Safe to run again. */
+/** Creates the tab and the host key. Safe to run again. See the key with Raven Karaoke > Show host key in the Sheet. */
 function setup() {
   sheet_();
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('HOST_KEY')) props.setProperty('HOST_KEY', makeKey_());
-  showHostKey();
   return props.getProperty('HOST_KEY');
 }
 
