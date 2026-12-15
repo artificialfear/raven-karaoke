@@ -32,7 +32,7 @@ try:
     h2=hc.new_page(); h2.goto(B+'host.html'+Q); ck(wait(lambda:h.is_visible('#asleep')) and not h2.is_visible('#asleep'),'newest host tab takes over, older one steps aside')
     h2.evaluate("RKHOST.O.key='';"); h2.click('#openLine'); h2.click('#openLine'); ck(wait(lambda:not s.is_visible('#lJoin')),'no key means no code on the big screen')
     h.click('#asleep .btn'); ck(wait(lambda:h2.is_visible('#asleep')),'the old tab can take back over')
-    h.fill('#key',key); h.click('#keySave'); ck(wait(lambda:s.is_visible('#lJoin') and s.inner_text('#lCode')==code),'code is on the big screen after the key is saved')
+    ck(wait(lambda:s.is_visible('#lJoin') and s.inner_text('#lCode')==code),'the remembered key brings the code back to the big screen')
     s.evaluate("new BroadcastChannel('raven-karaoke').postMessage({t:'hello'})"); s.wait_for_timeout(1500); ck(s.is_visible('#lJoin'),'and it stays there'); h2.close()
     h.evaluate("localStorage.setItem('rk_opts','{}')"); h.reload(); ck(wait(lambda:'is on' in h.inner_text('#net')),'the saved key survives another tab erasing the settings')
     def student(name,song,vp=(820,1180),transport=''):
