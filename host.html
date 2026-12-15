@@ -25,6 +25,7 @@
       <label class="tick"><input type="checkbox" id="noRepeat">Each song only once per group</label>
       <label class="tick"><input type="checkbox" id="okAll">I approve every sign-up</label>
       <label class="tick"><input type="checkbox" id="claps">Play applause after each act</label>
+      <label class="tick"><input type="checkbox" id="clicks">Button sounds (silent during songs)</label>
       <div id="keyBox"><label class="f" for="key">Host key</label><div class="row" style="flex-wrap:nowrap"><input id="key" type="password" autocomplete="off"><button class="btn" id="keySave">Save</button></div><p class="dim" style="margin:6px 0 0">In the Sheet: Raven Karaoke menu, Show host key.</p></div></section>
     <section class="box"><h2>Songbook</h2>
       <p class="dim" style="margin-top:0">Run the test on the school network. It plays a second of each song with the sound off, switches to the backup video where needed, and hides songs that won't play.</p>
@@ -33,5 +34,6 @@
       <input id="bookFind" type="search" placeholder="Find a song" aria-label="Find a song" style="margin-top:12px"><div class="book" id="book"></div></section>
   </aside>
 </div>
-<script src="config.js?v=8c68550b"></script><script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=b6bb6e24"></script><script src="assets/songs.js?v=a0aba8f9"></script><script src="assets/host.js?v=4d85bd99"></script>
+<audio id="sndMenu" src="sounds/menu.mp3?v=7ff0fa8b" preload="auto"></audio>
+<script src="config.js?v=8c68550b"></script><script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=b7ab3b86"></script><script src="assets/songs.js?v=a0aba8f9"></script><script src="assets/host.js?v=32344ab9"></script>
 </body></html>

@@ -14,7 +14,7 @@ for page in ['index.html', 'host.html', 'stage.html']:
     def stamp(m):
         target = os.path.normpath(os.path.join(base, m.group(2)))
         return f'{m.group(1)}?v={h(target)}"' if os.path.exists(target) else m.group(0)
-    s2 = re.sub(r'((?:src|href)="([^"?:]+\.(?:js|css)))\?v=[^"]*"', stamp, s)
+    s2 = re.sub(r'((?:src|href)="([^"?:]+\.(?:js|css|mp3)))\?v=[^"]*"', stamp, s)
     if s2 != s:
         open(p, 'w', encoding='utf-8').write(s2)
         print('versioned', page)

@@ -12,7 +12,7 @@
   const fresh = () => ({ code: newCode(), open: true, since: 1, q: [], wait: [], now: null, hist: [], no: {}, phase: 'lobby' });
   function newCode() { const c = 'BCDFGHJKMNPQRTVWXY'; let o = ''; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)]; return o; }
   let S = RK.store('rk_host') || fresh();
-  let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, hide: [], alt: {}, tested: '' }, RK.store('rk_opts') || {});
+  let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk_opts') || {});
   if (S.phase === 'intro' || S.phase === 'sing') S.phase = 'ready'; // page was refreshed mid-song
   let status = { time: 0, dur: 0, cap: O.cap, playing: false }, stageSeen = 0, err = '', lastErr = '';
 
@@ -22,7 +22,7 @@
   const brief = (a) => a && { id: a.id, name: a.name, title: a.title, artist: a.artist, v: a.v };
   function toStage(extra) {
     ch.postMessage(Object.assign({ t: 'view', phase: S.phase, now: brief(S.now), q: S.q.slice(0, 5).map(brief), more: Math.max(0, S.q.length - 5), code: S.code,
-      open: S.open && online(), join: RK.joinUrl(S.code), url: RK.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), cap: O.cap, claps: O.claps }, extra || {}));
+      open: S.open && online(), join: RK.joinUrl(S.code), url: RK.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), cap: O.cap, claps: O.claps, clicks: O.clicks }, extra || {}));
   }
   ch.onmessage = (e) => {
     const m = e.data;
@@ -194,7 +194,7 @@
     const since = S.since; S = fresh(); S.since = since; err = ''; sure = 0; $('newHint').textContent = 'New code, empty line.'; save(); toStage({ kill: true }); drawWait();
   };
   $('cap').value = String(O.cap); $('cap').onchange = () => { O.cap = Number($('cap').value); save(); };
-  ['noRepeat', 'okAll', 'claps'].forEach((k) => { $(k).checked = O[k]; $(k).onchange = () => { O[k] = $(k).checked; save(); }; });
+  ['noRepeat', 'okAll', 'claps', 'clicks'].forEach((k) => { $(k).checked = O[k]; $(k).onchange = () => { O[k] = $(k).checked; save(); }; });
   $('keySave').onclick = () => { O.key = $('key').value.trim(); S.noAuth = false; lastErr = ''; save(); };
   SONGS.forEach((s) => $('songlist').append(el('option', { value: s.t + ' - ' + s.a })));
   $('add').onsubmit = (e) => {
@@ -282,6 +282,8 @@
     });
   }
   $('bookFind').oninput = book;
+
+  RK.buttonSounds(() => !O.clicks || S.phase === 'sing' || S.phase === 'intro');
 
   window.RKHOST = { get S() { return S; }, get O() { return O; } }; // for tests
   draw(); drawWait(); book(); toStage(); sync();

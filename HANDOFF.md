@@ -13,6 +13,10 @@ Read README.md for setup and use.
 - First-time singers go ahead of repeat singers. Each song once per group (setting).
 - "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
 
+## Sounds (Dec 15, 2026)
+- sounds/menu.mp3 and sounds/applause.mp3 are Mat's files, trimmed and leveled to about -14 LUFS (YouTube's level) with peaks under -1 dB. The menu sound plays at 60%.
+- Menu sound is on the host page and big screen only. Student devices are silent on purpose: a room of iPads would click over the singer.
+
 ## Live setup (Dec 15, 2026)
 - Sheet "Raven Karaoke Data" and its bound script "Raven Karaoke Backend" are on Mat's personal Gmail. Deployment "Raven Karaoke v1": Execute as Me, Anyone. URL is in config.js.
 - The script only has access to that one Sheet (@OnlyCurrentDoc). Host key: Sheet menu Raven Karaoke > Show host key. Never put it in the repo.

@@ -79,24 +79,10 @@
     if (started) send({ t: 'status', started: true, time: t, dur, cap, playing: st === 1 });
   }, 200);
 
-  /* ---------- applause (made with sound, no audio file) ---------- */
-  let ac = null, clapNode = null;
-  function applause() {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const secs = 5.5, r = ac.sampleRate, buf = ac.createBuffer(2, secs * r, r);
-      for (let c = 0; c < 2; c++) {
-        const d = buf.getChannelData(c);
-        for (let k = 0; k < 1500; k++) {
-          const at = Math.pow(Math.random(), 1.15) * (secs - 0.1), i0 = Math.floor(at * r), g = (0.04 + Math.random() * 0.13) * Math.min(1, at / 0.4) * Math.min(1, (secs - at) / 2), n = Math.floor(r * (0.006 + Math.random() * 0.016));
-          let lp = 0; const f = 0.25 + Math.random() * 0.5;
-          for (let i = 0; i < n * 3 && i0 + i < d.length; i++) { lp += f * ((Math.random() * 2 - 1) - lp); d[i0 + i] += lp * g * Math.exp(-i / n * 1.6) * 2.2; }
-        }
-      }
-      clapNode = ac.createBufferSource(); clapNode.buffer = buf; clapNode.connect(ac.destination); clapNode.start();
-    } catch (e) { /* no sound, still show the screen */ }
-  }
-  function hush() { if (clapNode) { try { clapNode.stop(); } catch (e) { /* already done */ } clapNode = null; } }
+  /* ---------- sounds ---------- */
+  function applause() { RK.sound('sndClap', 1); }
+  function hush() { const a = $('sndClap'); a.pause(); a.currentTime = 0; }
+  RK.buttonSounds(() => mode === 'sing' || mode === 'intro' || (V && !V.clicks));
 
   /* ---------- host messages ---------- */
   ch.onmessage = (e) => {
@@ -123,7 +109,7 @@
   document.querySelectorAll('#tools [data-c]').forEach((b) => { b.onclick = () => cmd(b.dataset.c); });
   function full() { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); }
   $('fs').onclick = full;
-  $('go').onclick = () => { gated = false; $('gate').classList.remove('on'); try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* no sound */ } full(); send({ t: 'hello', first: true }); setInterval(() => send({ t: 'beat' }), 2000); screen('lobby'); };
+  $('go').onclick = () => { gated = false; $('gate').classList.remove('on'); full(); send({ t: 'hello', first: true }); setInterval(() => send({ t: 'beat' }), 2000); screen('lobby'); };
   document.addEventListener('keydown', (e) => { if (gated) return; if (e.key === ' ') { e.preventDefault(); cmd('pause'); } else if (e.key === 'f') full(); });
   load();
 })();

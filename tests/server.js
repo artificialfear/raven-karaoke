@@ -12,7 +12,7 @@ let env, key;
 function reset() { env = makeEnv(); key = env.ctx.setup(); }
 reset();
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');

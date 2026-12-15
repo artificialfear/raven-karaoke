@@ -1,4 +1,6 @@
 # Changelog
+## 1.3.0 (Dec 15, 2026)
+- Mat's applause replaces the computer-made one, and buttons on the host page and big screen play his menu sound. Button sounds stay silent during songs and can be turned off in Settings.
 ## 1.2.0 (Dec 15, 2026)
 - Student sign-up is connected.
 ## 1.1.1 (Dec 15, 2026)

@@ -116,7 +116,20 @@
     });
   }
 
-  window.RK = { get: get, post: post, apiReady: apiReady, el: el, store: store, norm: norm, mmss: mmss, videoId: videoId,
+  function sound(id, vol) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    try { a.volume = vol; a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () { /* no sound allowed yet */ }); } catch (e) { /* keep going without sound */ }
+  }
+  /** Menu sound on every button press, unless quiet() says a song is on. Checked before the button does its work. */
+  function buttonSounds(quiet) {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button');
+      if (b && !b.disabled && !quiet()) sound('sndMenu', 0.6);
+    }, true);
+  }
+
+  window.RK = { sound: sound, buttonSounds: buttonSounds, get: get, post: post, apiReady: apiReady, el: el, store: store, norm: norm, mmss: mmss, videoId: videoId,
     siteUrl: siteUrl, joinUrl: joinUrl, qrSvg: qrSvg, theme: theme, qs: qs,
     VIBES: { winter: 'Christmas & Winter', kpop: 'K-Pop', pop: 'Pop', movie: 'Movies & Musicals', throw: 'Throwbacks', rock: 'Rock', rnb: 'R&B & Soul', slow: 'Big Voice', country: 'Country', latin: 'Latin' } };
 })();
