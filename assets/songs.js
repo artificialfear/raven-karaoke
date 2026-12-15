@@ -69,7 +69,7 @@ window.SONGS = [
   {"id": "beat-it", "t": "Beat It", "a": "Michael Jackson", "c": "throw", "v": ["0rqoBQkUd50", "X-xgKXBdeYE"], "len": 275},
   {"id": "i-will-survive", "t": "I Will Survive", "a": "Gloria Gaynor", "c": "throw", "v": ["ehqhfZvaPNM", "HwzIjdiNlhM"], "len": 236},
   {"id": "three-little-birds", "t": "Three Little Birds", "a": "Bob Marley", "c": "throw", "v": ["qgxVkTmX2mQ", "dBAxqf-mxcM"], "len": 186, "g": 1},
-  {"id": "cupid-shuffle", "t": "Cupid Shuffle", "a": "Cupid", "c": "throw", "v": ["zCLmvyDP7n4", "-t3CTh60dEg"], "len": 242, "g": 1},
+  {"id": "cupid-shuffle", "t": "Cupid Shuffle", "a": "Cupid", "c": "throw", "v": ["zCLmvyDP7n4"], "len": 242, "g": 1},
   {"id": "unwritten", "t": "Unwritten", "a": "Natasha Bedingfield", "c": "throw", "v": ["TNGnJm2xsFU", "tV5udYE8Bkk"], "len": 273},
   {"id": "a-thousand-miles", "t": "A Thousand Miles", "a": "Vanessa Carlton", "c": "throw", "v": ["nNMM_uO4vwM", "tT_L8gRvMN4"], "len": 253},
   {"id": "complicated", "t": "Complicated", "a": "Avril Lavigne", "c": "throw", "v": ["y9N9t8QwQLs", "UyqfPaIzdTY"], "len": 273},

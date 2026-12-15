@@ -1,6 +1,6 @@
 (function(){const BAD=window.__bad||[];class P{constructor(id,o){this.o=o;this.s=-1;this.t=0;this.v='';this.vol=100;window.__yt=this;const d=document.getElementById(id);if(d)d.style.cssText='background:linear-gradient(#123,#357);height:100%;width:100%';setTimeout(()=>o.events.onReady({target:this}),50);
 setInterval(()=>{if(this.s===1){this.t+=0.1*(window.__rate||1);if(this.t>=200){this.s=0;o.events.onStateChange&&o.events.onStateChange({data:0})}}},100);this.l=[]}
 cueVideoById(v){this.v=v;this.t=0;this.s=5}loadVideoById(v){this.v=v;this.t=0;this.s=3;this.start()}playVideo(){if(this.s!==1)this.start()}
-start(){const v=this.v;setTimeout(()=>{if(v!==this.v)return;if((window.__bad||[]).includes(v)){const e={data:150};this.o.events.onError&&this.o.events.onError(e);this.l.forEach(f=>f(e))}else this.s=1},80)}
+start(){const v=this.v;setTimeout(()=>{if(v!==this.v)return;if((window.__bad||[]).includes(v)){const e={data:150};this.o.events.onError&&this.o.events.onError(e);this.l.forEach(f=>f(e))}else if((window.__stall||{})[v]>0)window.__stall[v]--;else this.s=1},80)}
 pauseVideo(){this.s=2}stopVideo(){this.s=5;this.t=0}mute(){}unMute(){}setVolume(x){this.vol=x}getPlayerState(){return this.s}getCurrentTime(){return this.t}getDuration(){return 200}getVideoData(){return{video_id:this.v,title:'Test video'}}addEventListener(n,f){this.l.push(f)}removeEventListener(n,f){this.l=this.l.filter(x=>x!==f)}}
 window.YT={Player:P};setTimeout(()=>window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady(),20)})();

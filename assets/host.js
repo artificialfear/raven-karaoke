@@ -243,14 +243,28 @@
     testing = true; $('test').textContent = 'Stop the test';
     let bad = [], swapped = 0, n = 0, streak = 0;
     const hide = new Set(O.hide), wasTested = new Set(O.failed || []);
+    // A slow moment on the network looks just like a dead video, so anything that stalled gets a second try before it is hidden.
+    const tryAll = async (s) => {
+      let stalled = false;
+      for (let i = 0; i < s.v.length; i++) { const r = await tryVideo(s.v[i]); if (r.down) return { down: r.down }; if (r.ok) return { good: i }; if (!r.code) stalled = true; }
+      return { good: -1, stalled };
+    };
+    const good = (s, i) => { if (i > 0) swapped++; O.alt[s.id] = i; if (wasTested.has(s.id)) { hide.delete(s.id); wasTested.delete(s.id); } };
+    const retry = [];
     for (const s of SONGS) {
       if (!testing) break;
       $('testMsg').textContent = ++n + ' of ' + SONGS.length;
-      let good = -1;
-      for (let i = 0; i < s.v.length && good < 0; i++) { const r = await tryVideo(s.v[i]); if (r.down) { testing = false; $('testMsg').textContent = r.down + '. The network may be blocking it.'; break; } if (r.ok) good = i; }
+      const r = await tryAll(s);
       if (!testing) break;
-      if (good < 0) { bad.push(s); streak++; } else { streak = 0; if (good > 0) swapped++; O.alt[s.id] = good; if (wasTested.has(s.id)) { hide.delete(s.id); wasTested.delete(s.id); } }
-      if (streak >= 6) { $('testMsg').textContent = 'Six in a row failed, so this is probably the network or a YouTube sign-in. Nothing was hidden.'; bad = []; break; }
+      if (r.down) { testing = false; $('testMsg').textContent = r.down + '. The network may be blocking it.'; break; }
+      if (r.good >= 0) { streak = 0; good(s, r.good); } else { streak++; (r.stalled ? retry : bad).push(s); }
+      if (streak >= 6) { n = 0; bad = []; retry.length = 0; $('testMsg').textContent = 'Six in a row failed, so this is probably the network or a YouTube sign-in. Nothing was hidden.'; break; }
+    }
+    for (const s of retry) {
+      if (!testing) break;
+      $('testMsg').textContent = 'Second try: ' + s.t;
+      const r = await tryAll(s);
+      if (r.good >= 0) good(s, r.good); else bad.push(s);
     }
     if (n === SONGS.length && testing) {
       bad.forEach((s) => { hide.add(s.id); wasTested.add(s.id); });

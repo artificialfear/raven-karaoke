@@ -1,4 +1,7 @@
 # Changelog
+## 1.1.1 (Dec 15, 2026)
+- Test every song gives a stalled video a second try before hiding the song.
+- Removed one backup video that YouTube blocks.
 ## 1.1.0 (Dec 15, 2026)
 - Added 23 Christmas songs and a Christmas & Winter button. The songbook now has 152 songs.
 ## 1.0.0 (Dec 15, 2026)

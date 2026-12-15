@@ -22,6 +22,10 @@ Read README.md for setup and use.
 - Channels named "CC Karaoke" put the lyrics in captions, so they're not used.
 - Code.gs changes: edit the existing deployment to a new version, never a new deployment.
 
+## Tested on the live site (Dec 15, 2026)
+- All 152 songs and their backups play in the real player in Mat's Chrome, and a full act ran on the big screen (muted). Stalls happen when many videos load in a row; they are not dead videos.
+
 ## Not tested yet
-- Real YouTube playback inside the app, the school network, student devices, the viewboard's sound.
+- The Google Sheet connection: config.js still needs the web app URL.
+- The school network, student devices, the viewboard's sound.
 - Mat hasn't reviewed the songbook.
