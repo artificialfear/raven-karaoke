@@ -29,6 +29,8 @@ Read README.md for setup and use.
 ## Tested on the live site (Dec 15, 2026)
 - All 152 songs and their backups play in the real player in Chrome on Mat's home MacBook, and a full act ran on the big screen (muted). Stalls happen when many videos load in a row; they are not dead videos.
 
+- On his school MacBook (Dec 15, 2026): all 152 songs play, and the page reaches the sign-up script directly.
+
 ## Not tested yet
-- The school network, student devices, the viewboard's sound.
+- A real sign-up from a student iPad/Chromebook, and the ViewBoard's sound.
 - Mat hasn't reviewed the songbook.
