@@ -11,6 +11,10 @@ Karaoke station app. Students sign up on school devices, the big screen plays th
 5. Put that URL in `config.js` and push.
 6. Open host.html, paste the host key under Settings, press Save.
 
+## Podium iPad
+Host page > Podium iPad > Show setup code. Scan it with the iPad, press Start, stand it on the podium. It follows each new group by itself.
+Plug it in (Low Power Mode stops videos from starting) and leave Date & Time on Set Automatically. If the words look early or late, tap the screen and use Words sooner / Words later.
+
 ## At school, before the event
 1. Sign in to YouTube in the same Chrome you'll use.
 2. On the Mac, use the board as an extended display (System Settings > Displays), not mirrored.

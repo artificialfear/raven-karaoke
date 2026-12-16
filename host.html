@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Raven Karaoke: host</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/app.css?v=7642ce36">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/app.css?v=28d25b6b">
 </head><body>
 <div id="note" class="note hidden" role="alert"></div>
 <div class="hosttop"><h1>Raven Karaoke</h1><span class="dim">Host</span><span class="sp"></span><span id="net" class="dim"></span><button class="btn main" id="openStage">Open big screen</button><button class="btn plain sm" id="theme"></button></div>
@@ -20,6 +20,8 @@
       <div class="row" style="flex-wrap:nowrap"><div class="qr" id="qr"></div><div><div class="code" id="code"></div><button class="btn sm" id="openLine" style="margin-top:12px"></button></div></div>
       <p class="dim" id="joinUrl" style="overflow-wrap:anywhere;margin-bottom:0"></p>
       <button class="btn sm" id="newSession" style="margin-top:12px">Start a new group</button> <span class="dim" id="newHint">New code, empty line.</span></section>
+    <section class="box"><h2>Podium iPad</h2><p class="dim" style="margin-top:0">Shows the singer the words, with no sound.</p><button class="btn sm" id="podBtn">Show setup code</button>
+      <div id="podBox" class="hidden" style="margin-top:12px"><div class="qr" id="podQr"></div><p class="dim" style="overflow-wrap:anywhere;margin-bottom:0"><span id="podUrl"></span><br>Scan this with the iPad, then press Start. Set it up once; it follows each new group by itself.</p></div></section>
     <section class="box"><h2>Settings</h2>
       <label class="f" for="cap">Time for each act</label><select id="cap"><option value="90">1:30</option><option value="120">2:00</option><option value="150">2:30</option><option value="180">3:00</option><option value="0">Full song</option></select>
       <label class="tick"><input type="checkbox" id="noRepeat">Each song only once per group</label>
@@ -35,5 +37,5 @@
   </aside>
 </div>
 <audio id="sndMenu" src="sounds/menu.mp3?v=7ff0fa8b" preload="auto"></audio>
-<script src="config.js?v=8c68550b"></script><script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=b7ab3b86"></script><script src="assets/songs.js?v=a0aba8f9"></script><script src="assets/host.js?v=fda5cadb"></script>
+<script src="config.js?v=8c68550b"></script><script src="assets/qrcode.js?v=e84be42f"></script><script src="assets/common.js?v=b7ab3b86"></script><script src="assets/songs.js?v=a0aba8f9"></script><script src="assets/host.js?v=75382c0f"></script>
 </body></html>

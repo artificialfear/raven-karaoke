@@ -13,6 +13,11 @@ Read README.md for setup and use.
 - First-time singers go ahead of repeat singers. Each song once per group (setting).
 - "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
 
+## Podium iPad (Dec 16, 2026)
+- Mat asked for it so singers on the podium, with their backs to the viewboard, can see the words. podium.html on his teacher iPad plays the same video muted.
+- The host publishes `@p<state><videoId>.<base36>` (w = load and wait, p = playing with clock time of 0:00, s = paused at tenths of a second, n = nothing) and `@n<next group code>` inside the `hide` list, so Code.gs did not change. Both devices trust their own clocks, so the iPad needs automatic time.
+- podium.js corrects small drift with playback speed, big drift with a seek, and loads the next song ahead of time so any ad is over before the singer starts.
+
 ## Sounds (Dec 15, 2026)
 - sounds/menu.mp3 and sounds/applause.mp3 are Mat's files, trimmed and leveled to about -14 LUFS (YouTube's level) with peaks under -1 dB. The menu sound plays at 60%.
 - Menu sound is on the host page and big screen only. Student devices are silent on purpose: a room of iPads would click over the singer.

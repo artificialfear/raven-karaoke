@@ -9,10 +9,11 @@
     'weed', 'hitler', 'nazi', 'kkk', 'rape', 'diddy', 'epstein', 'hughjass', 'mikehawk', 'mikehunt', 'bendover', 'deeznut', 'ligma', 'moelester', 'asshole', 'badass', 'stupid', 'ugly', 'loser'];
   const flagged = (s) => { const n = RK.norm(s).replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's'); return FLAG.some((w) => n.includes(w)); };
 
-  const fresh = () => ({ code: newCode(), open: true, since: 1, q: [], wait: [], now: null, hist: [], no: {}, phase: 'lobby' });
+  const fresh = () => ({ code: newCode(), next: newCode(), open: true, since: 1, q: [], wait: [], now: null, hist: [], no: {}, phase: 'lobby' });
   function newCode() { const c = 'BCDFGHJKMNPQRTVWXY'; let o = ''; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)]; return o; }
   let S = RK.store('rk2_host') || RK.store('rk_host') || fresh();
   let O = Object.assign({ cap: 120, noRepeat: true, okAll: false, claps: true, clicks: true, hide: [], alt: {}, tested: '' }, RK.store('rk2_opts') || RK.store('rk_opts') || {});
+  if (!S.next) S.next = newCode();
   O.key = RK.store('rk_key') || O.key || ''; // kept on its own so saving other settings can never erase it
   if (S.phase !== 'lobby') S.phase = S.now ? 'ready' : 'lobby'; // page was refreshed mid-song
   let status = { time: 0, dur: 0, cap: O.cap, playing: false }, stageSeen = 0, err = '', lastErr = '';
@@ -41,15 +42,46 @@
     if (asleep) return;
     if (m.t === 'hello') { stageSeen = Date.now(); if (m.first && (S.phase === 'sing' || S.phase === 'intro')) S.phase = 'ready'; save(); }
     else if (m.t === 'beat') { const was = live(); stageSeen = Date.now(); if (!was) draw(); }
-    else if (m.t === 'status') { status = m; if (S.phase === 'intro' && m.started) { S.phase = 'sing'; err = ''; save(false); } meter(); }
+    else if (m.t === 'status') { status = m; if (S.phase === 'intro' && m.started) { S.phase = 'sing'; err = ''; save(false); } follow(m); meter(); }
     else if (m.t === 'ended') finish();
     else if (m.t === 'cmd') act(m.c);
     else if (m.t === 'err') {
       const i = S.now ? S.now.v.indexOf(m.v) : -1;
-      if (i >= 0 && S.now.v[i + 1]) { S.now.v = S.now.v.slice(i + 1); S.phase = 'intro'; save(); toStage({ go: true, quick: true }); }
+      if (i >= 0 && S.now.v[i + 1]) { S.now.v = S.now.v.slice(i + 1); S.phase = 'intro'; save(); go(true); }
       else { err = 'This video won\'t play on the big screen' + (m.code ? ' (YouTube error ' + m.code + ')' : '') + '.'; draw(); }
     }
   };
+
+  /* ---------- podium iPad ----------
+     Told where the board is in the video as "0:00 was at clock time a". Sent along with the hidden-songs list,
+     which students' pages ignore, so the Google script didn't have to change. */
+  let goAt = 0, goWait = 0, zero = 0, stillAt = 0, podSent = '';
+  function go(quick) { goAt = Date.now(); goWait = quick ? 600 : 5400; zero = 0; toStage({ go: true, quick: !!quick }); syncSoon(); }
+  function podium() {
+    const b = (s, a, v) => '@p' + s + a.v[0] + '.' + Math.max(0, Math.round(v)).toString(36), A = S.now;
+    let p = '@pn';
+    if (A && A.v[0] && S.phase === 'intro') p = b('p', A, goAt + goWait + (O.lag == null ? 500 : O.lag));
+    else if (A && A.v[0] && S.phase === 'sing') p = stillAt && Date.now() - stillAt > 600 ? b('s', A, status.time * 10) : b('p', A, zero || Date.now() - status.time * 1000);
+    else if (A && A.v[0] && S.phase === 'ready') p = b('w', A, 0);
+    else if (!A && S.q[0] && S.q[0].v[0]) p = b('w', S.q[0], 0);
+    return ['@n' + S.next, p];
+  }
+  function follow(m) {
+    if (S.phase !== 'sing' || !S.now) return;
+    const now = Date.now();
+    if (m.playing) {
+      stillAt = 0;
+      const z = now - m.time * 1000;
+      if (!zero && goAt) { O.lag = Math.max(0, Math.min(4000, Math.round(z - goAt - goWait))); }
+      if (!zero || z < zero || z > zero + 600) zero = z; // the smallest is the freshest reading; a jump means it paused or buffered
+    } else if (!stillAt) { stillAt = now; setTimeout(() => { if (stillAt) tell(); }, 700); }
+    tell();
+  }
+  function tell() {
+    const p = podium()[1], at = (x) => parseInt(x.slice(15), 36);
+    if (p === podSent || (p.slice(0, 14) === podSent.slice(0, 14) && p[2] === 'p' && Math.abs(at(p) - at(podSent)) < 100)) return;
+    podSent = p; syncSoon();
+  }
   const live = () => Date.now() - stageSeen < 6000;
   setInterval(() => { const l = live(); if (l !== setInterval.was) { setInterval.was = l; draw(); } }, 1500);
   $('openStage').onclick = () => {
@@ -87,11 +119,11 @@
       if (S.phase === 'ready' && S.now) { /* same act again */ }
       else { if (S.now && S.phase !== 'lobby') return; S.now = S.q.shift() || null; }
       if (!S.now) return;
-      S.phase = 'intro'; err = ''; status = { time: 0, dur: 0, cap: O.cap }; save(); toStage({ go: true });
+      S.phase = 'intro'; err = ''; status = { time: 0, dur: 0, cap: O.cap }; save(); go();
     } else if (c === 'end') finish();
     else if (c === 'stop') { S.phase = S.now ? 'ready' : 'lobby'; save(); toStage({ kill: true }); }
-    else if (c === 'again') { S.phase = 'intro'; err = ''; save(); toStage({ go: true }); }
-    else if (c === 'swap') { S.now.v.push(S.now.v.shift()); S.phase = 'intro'; err = ''; save(); toStage({ go: true, quick: true }); }
+    else if (c === 'again') { S.phase = 'intro'; err = ''; save(); go(); }
+    else if (c === 'swap') { S.now.v.push(S.now.v.shift()); S.phase = 'intro'; err = ''; save(); go(true); }
     else if (c === 'skip') { const x = S.now; S.now = null; S.phase = 'lobby'; S.q.splice(Math.min(2, S.q.length), 0, x); err = ''; save(); }
     else if (c === 'remove') { S.no[S.now.id] = 'removed'; S.now = null; S.phase = 'lobby'; err = ''; save(); }
     else if (c === 'pause' || c === 'more' || c === 'full') ch.postMessage({ t: c });
@@ -118,7 +150,7 @@
     busy = true; again = false;
     const code = S.code;
     RK.post({ action: 'hostSync', key: O.key, since: S.since, state: { code, open: S.open, order: S.q.map((a) => a.id), now: S.now ? S.now.id : '', done: S.hist.map((a) => a.id),
-      no: S.no, taken: taken(), hide: O.hide, mins: Math.round(S.q.length * perAct() / 60) } }).then((r) => {
+      no: S.no, taken: taken(), hide: O.hide.concat(podium()), mins: Math.round(S.q.length * perAct() / 60) } }).then((r) => {
       if (asleep) return;
       if (!r.ok) { S.noAuth = r.auth === false; lastErr = r.error; net(); return; }
       S.noAuth = false; lastErr = '';
@@ -131,6 +163,7 @@
       .then(() => { busy = false; clearTimeout(timer); timer = setTimeout(sync, again ? 300 : 4000); });
   }
   let wasOnline = null;
+  $('podBtn').onclick = () => { $('podBox').classList.toggle('hidden'); };
   function net() {
     $('net').textContent = !RK.apiReady() ? 'Student sign-up isn\'t connected' : !O.key ? 'Enter the host key to turn on student sign-up' : lastErr || 'Student sign-up is on';
     $('net').className = lastErr || !online() ? 'err' : 'ok';
@@ -166,7 +199,7 @@
     if (!S.q.length) L.append(el('p', { class: 'dim', style: 'margin:0', text: 'The line is empty.' }));
     $('code').textContent = S.code; $('openLine').textContent = S.open ? 'Close sign-ups' : 'Open sign-ups';
     $('joinUrl').textContent = RK.siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, '');
-    if ($('qr').dataset.c !== S.code) { $('qr').dataset.c = S.code; $('qr').innerHTML = RK.qrSvg(RK.joinUrl(S.code)); }
+    if ($('qr').dataset.c !== S.code) { $('qr').dataset.c = S.code; $('qr').innerHTML = RK.qrSvg(RK.joinUrl(S.code)); $('podQr').innerHTML = RK.qrSvg(RK.joinUrl(S.code).replace('?c=', 'podium.html?c=')); $('podUrl').textContent = RK.siteUrl('podium.html').replace(/^https?:\/\//, ''); }
     net();
   }
   function drawWait() {
@@ -207,7 +240,7 @@
   $('newSession').onclick = () => {
     if (S.now && S.phase !== 'ready') { $('newHint').textContent = 'End the current act first.'; return; }
     if ((S.q.length || S.wait.length) && Date.now() - sure > 5000) { sure = Date.now(); $('newHint').textContent = (S.q.length + S.wait.length) + ' still waiting. Press again to clear them.'; return; }
-    const since = S.since; S = fresh(); S.since = since; err = ''; sure = 0; $('newHint').textContent = 'New code, empty line.'; save(); toStage({ kill: true }); drawWait();
+    const since = S.since, code = S.next; S = fresh(); S.code = code; S.since = since; err = ''; sure = 0; $('newHint').textContent = 'New code, empty line.'; save(); toStage({ kill: true }); drawWait();
   };
   $('cap').value = String(O.cap); $('cap').onchange = () => { O.cap = Number($('cap').value); save(); };
   ['noRepeat', 'okAll', 'claps', 'clicks'].forEach((k) => { $(k).checked = O[k]; $(k).onchange = () => { O[k] = $(k).checked; save(); }; });

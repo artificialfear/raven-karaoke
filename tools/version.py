@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def h(path):
     with open(path, 'rb') as f:
         return hashlib.sha1(f.read()).hexdigest()[:8]
-for page in ['index.html', 'host.html', 'stage.html']:
+for page in ['index.html', 'host.html', 'stage.html', 'podium.html']:
     p = os.path.join(ROOT, page)
     if not os.path.exists(p):
         continue

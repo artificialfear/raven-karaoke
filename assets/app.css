@@ -63,6 +63,14 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 @media(max-width:900px){.host{grid-template-columns:1fr}.add{grid-template-columns:1fr}}
 
 
+/* ---------- podium iPad ---------- */
+.podium{height:100%;overflow:hidden;background:#000;-webkit-user-select:none;user-select:none}
+.podium #vid,.podium #tapper,.podium #cover,.podium #start{position:fixed;left:0;top:0;width:100%;height:100%}
+.podium #cover{background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:5vw}
+.podium #cover .lead{font-size:4vw;color:var(--dim);min-height:1.4em} .podium #cover .big{font:400 8vw/1.1 var(--hl);margin:1vw 0}
+.podium #start{background:var(--bg);padding:20px;z-index:3}
+#bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px;background:var(--panel);z-index:2} #bar.show{display:flex} #nudge{min-width:5em;text-align:center;font-weight:700}
+
 .asleep{position:fixed;left:0;top:0;width:100%;height:100%;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:50}
 
 /* ---------- stage (big screen, always dark) ---------- */
