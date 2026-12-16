@@ -43,11 +43,14 @@
   /* ---------- player ---------- */
   window.onYouTubeIframeAPIReady = () => {
     player = new YT.Player('player', { width: '100%', height: '100%', playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, origin: location.origin },
-      events: { onReady: () => { ready = true; player.mute(); }, onError: () => { bad = loaded; } } });
+      events: { onReady: () => { ready = true; player.mute(); }, onApiChange: noCaptions, onStateChange: noCaptions, onError: () => { bad = loaded; } } });
   };
   const yt = RK.el('script', { src: 'https://www.youtube.com/iframe_api' });
   yt.onerror = () => { $('msg').textContent = 'YouTube is blocked on this iPad\'s network.'; };
   document.head.append(yt);
+
+  // YouTube turns on its own captions for muted videos, and they would sit on top of the karaoke words.
+  function noCaptions() { try { player.unloadModule('captions'); player.setOption('captions', 'track', {}); } catch (e) { /* none loaded */ } }
 
   function load(v, at) { loaded = v; warm = false; samples = []; settle = Date.now() + 1200; rateUntil = 0; player.mute(); player.loadVideoById(v, Math.max(0, at || 0)); }
   function seek(t) { player.seekTo(Math.max(0, t), true); samples = []; settle = Date.now() + 1500; seeked = true; }
