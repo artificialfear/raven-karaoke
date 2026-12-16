@@ -84,7 +84,7 @@ try:
     h.get_by_text('Back in line').click(); ck(h.evaluate("RKHOST.S.now===null"),'act can go back in line')
     h.click('#newSession'); h.click('#newSession'); ck(wait(lambda:h.inner_text('#code')!=code) and h.evaluate('RKHOST.S.q.length')==0,'new group clears the line'); ck(wait(lambda:n.is_visible('#vCode'),15),'old group is sent back to the code screen'); ck(wait(lambda:g.evaluate('RKPOD.code')==h.inner_text('#code'),20),'podium follows the new group by itself')
     # song tester
-    h.evaluate("window.__bad=['fQ7Bt10jUfM','wyjolE8cpVU'];window.__stall={'SGJwit9tjpk':1}"); h.click('#test'); ck(wait(lambda:'use the backup' in h.inner_text('#testMsg'),140),'song test finishes'); print('      ',h.inner_text('#testMsg')); ck(h.evaluate("RKHOST.O.hide.join()")=='soda-pop' and h.evaluate("RKHOST.O.alt.golden")==1,'test hides dead songs and uses backups')
+    h.evaluate("window.__bad=['fQ7Bt10jUfM','wyjolE8cpVU'];window.__stall={'SGJwit9tjpk':1}"); h.click('#test'); ck(wait(lambda:'use the backup' in h.inner_text('#testMsg'),280),'song test finishes'); print('      ',h.inner_text('#testMsg')); ck(h.evaluate("RKHOST.O.hide.join()")=='soda-pop' and h.evaluate("RKHOST.O.alt.golden")==1,'test hides dead songs and uses backups')
     for g,nm in((h,'host'),(a,'student'),(g,'podium')): ck(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),nm+' page does not scroll sideways')
     h.click('#theme'); h.screenshot(path=SH+'/host-dark.png')
     # no backend at all

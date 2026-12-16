@@ -11,7 +11,7 @@ Read README.md for setup and use.
 ## Claude's defaults he can change
 - Songbook sign-ups join the line by themselves unless the name trips the word list; "I approve every sign-up" is a setting.
 - First-time singers go ahead of repeat singers. Each song once per group (setting).
-- "Rolling in the Deep" and "Humble and Kind" were left out for lyrics.
+- "Rolling in the Deep", "Humble and Kind" and "Mean" were left out for lyrics.
 
 ## Podium iPad (Dec 16, 2026)
 - Mat asked for it so singers on the podium, with their backs to the viewboard, can see the words. podium.html on his teacher iPad plays the same video muted.

@@ -1,4 +1,6 @@
 # Changelog
+## 1.5.0 (Dec 16, 2026)
+- Added 135 songs. The songbook now has 287.
 ## 1.4.0 (Dec 16, 2026)
 - New podium page for the teacher iPad: the singer sees the same words as the big screen, with no sound, kept in step automatically.
 ## 1.3.2 (Dec 15, 2026)
